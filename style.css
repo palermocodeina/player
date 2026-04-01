@@ -1,0 +1,135 @@
+:root {
+    --bg-dark: #050505;
+    --neon-purple: #8a2be2;
+    --neon-green: #39ff14;
+    --glass-bg: rgba(20, 20, 20, 0.8);
+    --border-style: 2px solid var(--neon-purple);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.main-container {
+    position: relative;
+    width: 380px;
+    padding: 20px;
+    background: var(--glass-bg);
+    border: var(--border-style);
+    box-shadow: 0 0 20px var(--neon-purple);
+    z-index: 1;
+}
+
+/* Efecto de Grano */
+.grain-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_Noise_Texture.png');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.album-art {
+    width: 100%;
+    height: 250px;
+    background: #111;
+    border: 1px solid var(--neon-green);
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.neon-text {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Controles Estilo Arcade */
+.controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-main, .btn-side {
+    background: transparent;
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    padding: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-main:hover, .btn-side:hover {
+    background: var(--neon-green);
+    color: black;
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+/* Scrollbar personalizada para la playlist */
+.playlist-scroll {
+    max-height: 150px;
+    overflow-y: auto;
+    margin-top: 15px;
+    border-top: 1px solid #333;
+}
+
+.playlist-item {
+    padding: 8px;
+    font-size: 0.8rem;
+    border-bottom: 1px solid #222;
+    cursor: pointer;
+}
+
+.playlist-item:hover {
+    color: var(--neon-purple);
+}
+
+/* Añade esto a tu archivo style.css */
+
+.album-art {
+    width: 100%;
+    height: 250px;
+    background: #000; /* Fondo negro puro para que resalte el neón */
+    border: 1px solid var(--neon-purple); /* Cambiado a púrpura para contraste */
+    position: relative;
+    overflow: hidden;
+    /* Ya no necesitamos la imagen de fondo estática */
+}
+
+#visualizerCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* No le pongas fondo aquí, se maneja desde el JS */
+}
+
+.scanline {
+    /* Mantenemos la scanline para el toque lo-fi sobre la visual */
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.03) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 3;
+}

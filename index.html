@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palermo Codeina | Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="grain-overlay"></div>
+
+        <div class="player-wrapper">
+
+            <div class="art-section">
+                <div class="glitch-border">
+                     <div class="album-art" id="albumArt">
+                          <canvas id="visualizerCanvas"></canvas>
+            
+                             <div class="scanline"></div>
+        </div>
+    </div>
+    <div class="track-info">
+        <h2 id="trackTitle" class="neon-text">AWA_DE_COCO</h2>
+        <p id="trackArtist">PALERMO_CODEINA_V1</p>
+    </div>
+</div>
+            
+
+
+            <div class="visualizer-container">
+                <div class="progress-bar-wrapper" id="progressContainer">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-stamps">
+                    <span id="currentTime">00:00</span>
+                    <span id="duration">00:00</span>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+                <button class="btn-side" id="prevBtn">PREV</button>
+                <div class="main-play-wrapper">
+                    <button class="btn-main" id="playBtn">PLAY</button>
+                </div>
+                <button class="btn-side" id="nextBtn">NEXT</button>
+            </div>
+
+            <div class="playlist-container">
+                <div class="playlist-header">CATÁLOGO_ARTISTAS</div>
+                <div class="playlist-scroll" id="playlistItems">
+                    </div>
+            </div>
+
+            <div class="upload-zone">
+                <label for="fileUpload" class="upload-label">
+                    + SUBIR_TRACK
+                    <input type="file" id="fileUpload" accept="audio/*" multiple>
+                </label>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
